@@ -1,5 +1,7 @@
 import { build, context } from 'esbuild';
 
+// Note: package.nix mirrors these two esbuild targets via nixpkgs's `esbuild`
+// CLI so Nix builds do not download npm's cross-platform @esbuild/* binaries.
 /** @type {import('esbuild').BuildOptions} */
 const config = {
   entryPoints: ['src/index.ts'],

@@ -33,6 +33,12 @@ nix run github:datakurre/bpmn-js-mcp
 
 or as an MCP server command (`"command": "nix", "args": ["run", "github:datakurre/bpmn-js-mcp", "--", "--persist-dir", "./diagrams"]`).
 
+To reuse your system's `nixpkgs` registry entry (avoiding an extra `nixpkgs` tarball download):
+
+```sh
+nix run --override-input nixpkgs nixpkgs github:datakurre/bpmn-js-mcp
+```
+
 ### Persistence
 
 By default, all diagrams are held **in-memory only** and are lost when the MCP server process restarts. To survive restarts, pass `--persist-dir` with a directory path:
