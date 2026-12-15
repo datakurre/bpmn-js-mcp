@@ -9,7 +9,15 @@ MCP server that lets AI assistants create and manipulate BPMN 2.0 workflow diagr
 
 ## Setup
 
-### `./vscode/mcp.json`
+Run directly without cloning or installing — using either **`npx`** (Node.js ≥ 22) or **`nix run`** (Nix flakes):
+
+### `npx`
+
+```sh
+npx --yes git+https://github.com/datakurre/bpmn-js-mcp
+```
+
+In `.vscode/mcp.json` (or any stdio MCP client config):
 
 ```json
 {
@@ -17,27 +25,41 @@ MCP server that lets AI assistants create and manipulate BPMN 2.0 workflow diagr
     "bpmn": {
       "type": "stdio",
       "command": "npx",
-      "args": ["git+https://github.com/datakurre/bpmn-js-mcp"]
+      "args": ["--yes", "git+https://github.com/datakurre/bpmn-js-mcp"]
     }
   }
 }
 ```
 
-### Nix
+### `nix run`
 
-With [Nix flakes](https://nixos.wiki/wiki/Flakes) enabled, the server can be run without cloning or installing anything:
+With [Nix flakes](https://nixos.wiki/wiki/Flakes) enabled:
 
 ```sh
 nix run github:datakurre/bpmn-js-mcp
 ```
-
-or as an MCP server command (`"command": "nix", "args": ["run", "github:datakurre/bpmn-js-mcp", "--", "--persist-dir", "./diagrams"]`).
 
 To reuse your system's `nixpkgs` registry entry (avoiding an extra `nixpkgs` tarball download):
 
 ```sh
 nix run --override-input nixpkgs nixpkgs github:datakurre/bpmn-js-mcp
 ```
+
+In `.vscode/mcp.json` (or any stdio MCP client config):
+
+```json
+{
+  "servers": {
+    "bpmn": {
+      "type": "stdio",
+      "command": "nix",
+      "args": ["run", "github:datakurre/bpmn-js-mcp"]
+    }
+  }
+}
+```
+
+Pass CLI flags after `--` when using `nix run` (for example `"args": ["run", "github:datakurre/bpmn-js-mcp", "--", "--persist-dir", "./diagrams"]`).
 
 ### Persistence
 
