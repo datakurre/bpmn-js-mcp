@@ -39,7 +39,7 @@
     "LICENSE"
   ],
   "dependencies": {
-    "bpmn-auto-layout": "https://github.com/datakurre/bpmn-auto-layout/releases/download/v0.1.0/bpmn-auto-layout-0.1.0.tgz",
+    "bpmn-auto-layout": "https://github.com/datakurre/bpmn-auto-layout/releases/download/v0.2.0/bpmn-auto-layout-0.2.0.tgz",
     "bpmn-js": "^18.28.0",
     "bpmn-to-image": "https://github.com/datakurre/bpmn-to-image/releases/download/v0.1.0/bpmn-to-image-0.1.0.tgz",
     "bpmnlint": "^11.10.0",

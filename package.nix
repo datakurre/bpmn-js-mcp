@@ -108,7 +108,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   npmDeps = fetchNpmDeps {
     src = prunedLockSrc;
     name = "${finalAttrs.pname}-${finalAttrs.version}-npm-deps";
-    hash = "sha256-++gVEt1Xslor3uppUoopYZtS9KFpzKp/luNXHCQQPw0=";
+    hash = "sha256-Ij/FJ3T0HpS6KJuk5GuhF8OKFkC9BeEitPKMi5ongfE=";
   };
 
   makeCacheWritable = true;
